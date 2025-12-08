@@ -93,23 +93,6 @@ class ProductListPage extends ConsumerWidget {
                 ),
               );
             },),
-
-            
-
-            // return ListTile(
-            //   leading: Image.network(p['image'], width: 40, height: 40),
-            //   title: Text(p['title']),
-            //   subtitle: Text("\$${p['price']}"),
-            //   onTap: () {
-            //     Navigator.push(
-            //       context,
-            //       MaterialPageRoute(
-            //         builder: (_) => ProductDetail(productId: p['id']),
-            //       ),
-            //     );
-            //   },
-            // );
-          
         
         loading: () => Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(child: Text("Error: $err")),
