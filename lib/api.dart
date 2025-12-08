@@ -4,20 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-// class ProductDetail extends ConsumerStatefulWidget {
-//   final String productId;
-//   const ProductDetail({required this.productId, super.key});
-
-//   @override
-//   ConsumerState<ProductDetail> createState() => _ProductDetailState();
-// }
-
-// class _ProductDetailState extends ConsumerState<ProductDetail> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Text("ID: ${widget.productId}");
-//   }
-// }
 
 final fetchProductsProvider =
     FutureProvider<List<Map<String, dynamic>>>((ref) async {
@@ -125,53 +111,3 @@ class ProductDetail extends ConsumerWidget {
     );
   }
 }
-
-
-
-// class ProductDetail extends ConsumerWidget {
-//   final int productId;
-//   const ProductDetail({required this.productId, super.key});
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final productDetailAsyncValue =
-//         ref.watch(fetchProductDetailProvider(productId));
-
-//     return productDetailAsyncValue.when(
-//       data: (product) => Text("Product Title: ${product['title']}"),
-//       loading: () => CircularProgressIndicator(),
-//       error: (error, stack) => Text("Error: $error"),
-//     );
-//   }
-// }
-
-// class ApiService {
-//   // Simulate fetching product detail
-//   final productDetailProvider =
-//     FutureProvider.family<Map<String, dynamic>, int>((ref, id) async {
-//   final response =
-//       await http.get(Uri.parse("https://fakestoreapi.com/products/$id")).timeout(Duration(seconds: 10));
-
-//   if (response.statusCode == 200) {
-//     return jsonDecode(response.body);
-//   } else {
-//     throw Exception("Failed to load product");
-//   }
-// });
-
-// }
-
-// class _ProductDetail extends ConsumerStatefulWidget {
-//   final String productId;
-//   const _ProductDetail({required this.productId, super.key});
-
-//   @override
-//   ConsumerState<_ProductDetail> createState() => _ProductDetailState();
-// }
-
-// class _ProductDetailState extends ConsumerState<_ProductDetail> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Text("ID: ${widget.productId}");
-//   }
-// }
