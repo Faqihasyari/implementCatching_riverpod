@@ -41,26 +41,76 @@ class ProductListPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text("Products")),
       body: productsAsync.when(
-        data: (products) => ListView.builder(
-          itemCount: products.length,
-          itemBuilder: (context, index) {
-            final p = products[index];
-
-            return ListTile(
-              leading: Image.network(p['image'], width: 40, height: 40),
-              title: Text(p['title']),
-              subtitle: Text("\$${p['price']}"),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ProductDetail(productId: p['id']),
+        data: (products) => GridView.builder(gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, childAspectRatio: 1.1, crossAxisSpacing: 10, mainAxisSpacing: 10), itemBuilder: (context, index) {
+              final p = products[index];
+              return GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ProductDetail(productId: p['id']),
+                    ),
+                  );
+                },
+                child: Card(
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                );
-              },
-            );
-          },
-        ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+                          child: Image.network(
+                            p['image'],
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              p['title'],
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              "\$${p['price']}",
+                              style: TextStyle(fontSize: 16, color: Colors.green),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },),
+
+            
+
+            // return ListTile(
+            //   leading: Image.network(p['image'], width: 40, height: 40),
+            //   title: Text(p['title']),
+            //   subtitle: Text("\$${p['price']}"),
+            //   onTap: () {
+            //     Navigator.push(
+            //       context,
+            //       MaterialPageRoute(
+            //         builder: (_) => ProductDetail(productId: p['id']),
+            //       ),
+            //     );
+            //   },
+            // );
+          
+        
         loading: () => Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(child: Text("Error: $err")),
       ),
