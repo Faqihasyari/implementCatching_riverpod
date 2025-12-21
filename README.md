@@ -1,16 +1,34 @@
-# get_api_riverpod
+# Flutter Riverpod – Fake Store API
 
-A new Flutter project.
+Project ini dibuat untuk **mencoba dan mempelajari Riverpod** sebagai state management di Flutter dengan mengambil data produk dari **Fake Store API**.
 
-## Getting Started
+API yang digunakan:
+👉 https://fakestoreapi.com/products
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 📌 Tujuan Project
+- Memahami konsep dasar **Riverpod**
+- Mengambil data dari REST API menggunakan `http`
+- Menampilkan data produk (title, price, image)
+- Menerapkan arsitektur sederhana (model, provider, UI)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠️ Tech Stack
+- **Flutter**
+- **Riverpod (flutter_riverpod)**
+- **HTTP**
+- Fake Store API
+
+---
+
+## 📦 Dependencies
+Tambahkan dependency berikut di `pubspec.yaml`:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  http: ^1.2.0
